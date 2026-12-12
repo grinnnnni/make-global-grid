@@ -21,10 +21,10 @@ export function SideMenu({ menu, page, tabs, open, onToggle }: SideMenuProps) {
         <button type="button" aria-label="왼쪽 메뉴 접기" onClick={onToggle}><PanelLeftClose size={16} /></button>
       </div>
       <nav aria-label={`${menu.title} 상세메뉴`}>
-        {menu.sections.map((section, index) => {
+        {menu.sections.map((section) => {
           const expanded = !closed.includes(section.title);
           return (
-            <section key={section.title} className={`side-menu__section side-menu__section--${index % 4}`}>
+            <section key={section.title}>
               <button
                 type="button"
                 className={`side-menu__group ${!expanded && page && section.items.includes(page) ? 'has-current' : ''}`}

@@ -94,7 +94,7 @@ export function ErpDataGrid<T extends Record<string, unknown>>({
   onRowClick,
   emptyMessage = '조건에 맞는 데이터가 없습니다.',
   footer,
-  headerTone = 'light',
+  headerTone = 'blue',
   rowIndicator = false,
   checkable = false,
   height,

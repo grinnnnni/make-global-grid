@@ -61,7 +61,7 @@ const filters = [{ name: 'department', label: '부서', type: 'lookup', lookup: 
 
 ### Grid layout options
 
-- `headerTone="blue"` / `"light"`: header colour. `rowIndicator` adds the selected-row marker cell.
+- `headerTone="blue"` (default) / `"light"`: header colour. `rowIndicator` adds the selected-row marker cell.
 - `height` + `resizable`: fixed-height scrolling with a pinned header and total row, and a drag handle.
 - `pageSize`: turns on paging. Without it, all rows are shown.
 - Column `span: 2`: one header over a code + name pair. `required` adds `*`, `lookup` adds a magnifier cell that opens a popup (`onLookup` receives the picked row), `summary` fills the total row. `width` is a number in px.

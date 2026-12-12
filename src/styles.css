@@ -64,17 +64,13 @@ button { font: inherit; }
 .side-menu__group { display: flex; align-items: center; gap: 4px; width: 100%; padding: 5px 4px; border: 0; border-radius: 5px; background: transparent; color: #55626f; font-size: 12px; font-weight: 500; text-align: left; cursor: pointer; }
 .side-menu__group[aria-expanded='false'] svg { transform: rotate(-90deg); }
 .side-menu__item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px 5px 22px; border: 0; border-radius: 5px; background: transparent; color: #222; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer; }
-.side-menu__item i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+.side-menu__item i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: #3f86d6; }
 .side-menu__item:not([aria-current]):hover { background: #f1f5fa; }
 .side-menu__item.is-open { color: var(--active-bg); font-weight: 700; }
 .side-menu__item.is-open i { box-shadow: 0 0 0 3px #d3e3f7; }
 .side-menu__item[aria-current] { background: var(--active-bg); color: var(--active-text); }
 .side-menu__item[aria-current] i { background: #fff; box-shadow: none; }
 .side-menu__group.has-current { color: var(--active-bg); font-weight: 700; }
-.side-menu__section--0 { --dot: #1c57a8; }
-.side-menu__section--1 { --dot: #3f86d6; }
-.side-menu__section--2 { --dot: #7fb2ea; }
-.side-menu__section--3 { --dot: #5a7fa8; }
 
 /* 화면 탭 */
 .page-tabs { display: flex; align-items: flex-end; height: 38px; border-bottom: 1px solid #b9c3cf; }
@@ -161,7 +157,7 @@ textarea { resize: vertical; }
 .document-view__decide label { display: grid; flex: 1; gap: 4px; font-weight: 700; }
 
 /* 전표 양식 */
-.voucher-slip { max-width: 900px; padding: 18px 22px 22px; border: 1px solid #8ea6c1; }
+.voucher-slip { container-type: inline-size; max-width: 900px; padding: 18px 22px 22px; border: 1px solid #8ea6c1; }
 .voucher-slip header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; margin-bottom: 12px; }
 .voucher-slip h2 { margin: 0; padding: 0 14px 4px; border-bottom: 3px double #2f5f9b; font-size: 22px; letter-spacing: 6px; text-indent: 6px; }
 .voucher-slip table { border-collapse: collapse; }
@@ -171,11 +167,19 @@ textarea { resize: vertical; }
 .voucher-slip__approval :is(th, td) { min-width: 78px; padding: 3px 8px; }
 .voucher-slip__approval small { display: block; color: #55626f; font-size: 10px; }
 .voucher-slip__summary { display: flex; gap: 14px; margin: 0 0 10px; padding: 9px 10px; border: 1px solid #c3cdd8; border-top: 0; font-size: 13px; }
+.voucher-slip__summary strong { flex-shrink: 0; }
 .voucher-slip__lines { width: 100%; }
 .voucher-slip__lines :is(td, th):first-child { width: 90px; text-align: center; }
 .voucher-slip__lines :is(td:nth-last-child(-n + 2), th:nth-last-child(-n + 2):not([colspan])) { width: 150px; }
 .voucher-slip__lines td:nth-last-child(-n + 2) { text-align: right; font-variant-numeric: tabular-nums; }
 .voucher-slip__lines tfoot td { background: #f6f9fd; font-weight: 700; }
+/* 전표가 좁으면 결재란을 제목 아래로 내려 겹치지 않게 합니다. */
+@container (max-width: 520px) {
+  .voucher-slip header { flex-direction: column; gap: 12px; }
+  .voucher-slip__approval { position: static; align-self: flex-end; }
+  .voucher-slip__lines :is(td, th) { padding: 6px 5px; }
+  .voucher-slip__lines :is(td, th):first-child, .voucher-slip__lines :is(td:nth-last-child(-n + 2), th:nth-last-child(-n + 2):not([colspan])) { width: auto; }
+}
 
 /* 월별 차트 */
 .month-chart { margin: 4px 0 8px; padding: 12px 16px; border: 1px solid #d5dce4; }
@@ -254,7 +258,7 @@ textarea { resize: vertical; }
 .timeline ul { margin: 0; padding: 0; list-style: none; }
 .timeline li { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid #eceff3; }
 .timeline li > span { flex: 1; min-width: 0; }
-.timeline em { margin-left: 4px; padding: 1px 6px; border: 1px solid #cfd8e2; border-radius: 9px; color: #55626f; font-size: 10px; font-style: normal; }
+.timeline em { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid #cfd8e2; border-radius: 9px; color: #55626f; font-size: 10px; font-style: normal; white-space: nowrap; }
 .timeline time { color: #55626f; font-variant-numeric: tabular-nums; }
 .timeline__icon { flex-shrink: 0; color: #2a6ab2; }
 .timeline__icon--승인 { color: #1a7a3c; }

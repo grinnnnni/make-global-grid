@@ -5,8 +5,9 @@
 .erp-grid .filter-panel { margin-bottom: 8px; border: 1px solid #a9bbd0; background: #f7f9fc; }
 .erp-grid .filter-group { display: flex; }
 .erp-grid .filter-group + .filter-group { border-top: 1px solid #c9d5e3; }
-.erp-grid .filter-group__name { display: flex; flex: 0 0 74px; align-items: center; justify-content: center; border-right: 1px solid #c9d5e3; background: #dfe8f8; color: #1f3f96; font-size: 12px; font-weight: 700; white-space: nowrap; }
-.erp-grid .filter-group__fields { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 14px; min-width: 0; padding: 5px 10px; }
+.erp-grid .filter-group__name { position: relative; display: flex; flex: 0 0 72px; align-items: center; justify-content: center; gap: 6px; padding-right: 3px; color: #24364d; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.erp-grid .filter-group__name::after { position: absolute; top: calc(50% - 6px); right: 0; width: 3px; height: 12px; background: #1f3f96; content: ''; }
+.erp-grid .filter-group__fields { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 14px; min-width: 0; padding: 5px 10px 5px 8px; }
 .erp-grid .filter-field { display: flex; min-width: 0; align-items: center; gap: 6px; color: #1c2733; font-size: 12px; font-weight: 700; }
 .erp-grid .filter-field--wide { grid-column: span 2; }
 .erp-grid .filter-field__label { flex: 0 0 50px; white-space: nowrap; }
@@ -56,7 +57,7 @@
 .erp-grid .sort-button { display: inline-flex; max-width: 100%; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
 
 /* 파란 헤더 */
-.erp-grid--blue .data-table th { height: 33px; border-right-color: #bcc7d3; border-bottom: 1px solid #3a6faf; background: #4778b4; color: #fff; }
+.erp-grid--blue .data-table th { height: 33px; border-right-color: #bcc7d3; border-bottom: 2px solid #c4c4c4; background: #4778b4; color: #fff; }
 .erp-grid--blue .data-table td { background: #fff; }
 .erp-grid .data-table .data-row.is-selected .row-indicator { background: #ffc34d; }
 
@@ -125,7 +126,8 @@
 
 @media (max-width: 720px) {
   .erp-grid .filter-group { display: block; }
-  .erp-grid .filter-group__name { justify-content: flex-start; padding: 4px 10px; border-right: 0; }
+  .erp-grid .filter-group__name { justify-content: flex-start; padding: 4px 10px; }
+  .erp-grid .filter-group__name::after { position: static; }
   .erp-grid .filter-group__fields { grid-template-columns: minmax(0, 1fr); }
   .erp-grid .filter-field--wide { grid-column: auto; }
 }
