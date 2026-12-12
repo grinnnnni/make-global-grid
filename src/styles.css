@@ -89,14 +89,14 @@ button { font: inherit; }
 .page-tabs__list { display: flex; flex: 0 1 auto; align-items: flex-end; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .page-tabs__list::-webkit-scrollbar { display: none; }
 /* 서류함의 파일 탭처럼 조금씩 겹쳐 꽂힌 모양입니다. */
-.page-tab { position: relative; display: flex; flex-shrink: 0; align-items: center; height: 37px; padding-right: 5px; border: 1px solid #b9c7e2; border-bottom: 0; border-radius: 10px 10px 0 0; background: linear-gradient(#eef3fd, #dde6f6); transition: background 150ms; }
-.page-tab + .page-tab { margin-left: -5px; box-shadow: -2px 0 4px rgb(31 63 150 / 10%); }
-.page-tab:not(.is-active):hover { background: #f6f9ff; }
-.page-tab button { height: 100%; border: 0; background: transparent; color: #43537a; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.page-tab { position: relative; display: flex; flex-shrink: 0; align-items: center; height: 37px; padding-right: 5px; border: 1px solid #c3c9d2; border-bottom: 0; border-radius: 10px 10px 0 0; background: linear-gradient(#f0f1f4, #e1e4e9); transition: background 150ms; }
+.page-tab + .page-tab { margin-left: -5px; box-shadow: -2px 0 4px rgb(40 50 70 / 10%); }
+.page-tab:not(.is-active):hover { background: #f8f9fb; }
+.page-tab button { height: 100%; border: 0; background: transparent; color: #59626f; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .page-tab button:first-child { padding: 0 6px 0 14px; }
 .page-tab.is-active { z-index: 1; border-top: 4px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(var(--active-from), var(--active-to) 4px) border-box; box-shadow: 0 0 8px rgb(31 63 150 / 18%); }
 .page-tab.is-active button:first-child { padding: 0 10px 0 18px; color: var(--active-bg); font-size: 14px; font-weight: 700; }
-.page-tab .page-tab__close { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 50%; color: #66759a; }
+.page-tab .page-tab__close { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 50%; color: #707985; }
 .page-tab .page-tab__close:hover { background: #fdeae8; color: #c0392b; }
 .page-tabs__move, .page-tabs__close-all { display: flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 3px; height: 28px; border: 0; background: transparent; color: #44525f; white-space: nowrap; cursor: pointer; }
 .page-tabs__move { width: 24px; padding: 0; }
