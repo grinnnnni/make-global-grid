@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import type { DocumentRow } from './data/types';
 
 export const currentUser = { name: '김민지', team: '경영혁신팀', code: '20170003' };
 
@@ -11,6 +12,11 @@ export type Workspace = {
   /** 기안 작성 화면에서 이어 쓸 임시저장 문서 */
   draftId: number | null;
   openDraft: (id: number | null) => void;
+  /** 문서 상태에 맞는 결재함을 열고 그 문서를 펼칩니다. */
+  openDocument: (document: DocumentRow) => void;
+  /** 결재함이 펼쳐야 할 문서. 펼친 뒤에는 clearLinkedDocument로 비웁니다. */
+  linkedDocument: DocumentRow | null;
+  clearLinkedDocument: () => void;
 };
 
 export const WorkspaceContext = createContext<Workspace | null>(null);

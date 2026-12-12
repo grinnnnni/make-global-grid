@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, CircleUserRound, FilePen, Inbox, PanelLeftClose, PanelLeftOpen, PencilLine, RotateCcw, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, CircleUserRound, FilePen, Inbox, PencilLine, RotateCcw, X } from 'lucide-react';
 import type { TopMenu } from './menu';
 import { PROFILE_PAGE } from './pages';
 import { useStore } from './store';
@@ -10,15 +10,22 @@ type SideMenuProps = { menu: TopMenu; page?: string; tabs: string[]; open: boole
 export function SideMenu({ menu, page, tabs, open, onToggle }: SideMenuProps) {
   const { openPage } = useWorkspace();
   const [closed, setClosed] = useState<string[]>([]);
+  const icon = <menu.icon className="side-menu__icon" size={16} aria-hidden="true" />;
 
   if (!open) {
-    return <aside className="side-menu side-menu--closed"><button type="button" aria-label="왼쪽 메뉴 펼치기" onClick={onToggle}><PanelLeftOpen size={16} /></button></aside>;
+    return (
+      <aside className="side-menu side-menu--closed">
+        <button type="button" aria-label={`${menu.title} 메뉴 펼치기`} title="메뉴 펼치기" onClick={onToggle}>
+          <i><ChevronsRight size={17} strokeWidth={1.75} /></i>{icon}<span>{menu.title}</span>
+        </button>
+      </aside>
+    );
   }
   return (
     <aside className="side-menu">
       <div className="side-menu__head">
-        <h2>{menu.title}</h2>
-        <button type="button" aria-label="왼쪽 메뉴 접기" onClick={onToggle}><PanelLeftClose size={16} /></button>
+        <h2>{icon}{menu.title}</h2>
+        <button type="button" aria-label="왼쪽 메뉴 접기" title="메뉴 접기" onClick={onToggle}><ChevronsLeft size={17} strokeWidth={1.75} /></button>
       </div>
       <nav aria-label={`${menu.title} 상세메뉴`}>
         {menu.sections.map((section) => {

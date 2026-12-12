@@ -54,22 +54,28 @@ button { font: inherit; }
 .app-body { display: flex; flex: 1; align-items: stretch; }
 .app-content { flex: 1; min-width: 0; }
 .app-body { gap: 10px; padding: 8px 10px 0; background: #f4f6f9; }
-.side-menu { position: sticky; top: 8px; display: flex; flex: 0 0 190px; flex-direction: column; align-self: flex-start; max-height: calc(100vh - 16px); margin-bottom: 10px; overflow: hidden; border: 1px solid #d3dbe4; border-radius: 10px; background: #fff; }
-.side-menu__head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; height: 37px; padding: 0 8px 0 14px; border-bottom: 1px solid #e3e8ee; }
-.side-menu__head h2 { margin: 0; color: #111; font-size: 13px; font-weight: 700; }
-.side-menu__head button, .side-menu--closed button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #55626f; cursor: pointer; }
-.side-menu :is(.side-menu__head button, .side-menu__group):hover, .side-menu--closed button:hover { background: #edf2f8; }
-.side-menu--closed { flex: 0 0 38px; padding: 4px; }
+.side-menu { position: sticky; top: 8px; display: flex; flex: 0 0 190px; flex-direction: column; align-self: flex-start; max-height: calc(100vh - 16px); margin-bottom: 10px; overflow: hidden; border: 1px solid #a9bbd0; border-radius: 10px; background: #fff; }
+.side-menu__head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; height: 37px; padding: 0 8px 0 14px; border-bottom: 1px solid #c9d5e3; }
+.side-menu__icon { flex-shrink: 0; color: var(--active-bg); }
+.side-menu__head h2 { display: flex; align-items: center; gap: 7px; margin: 0; color: #111; font-size: 13px; font-weight: 700; }
+.side-menu__head button, .side-menu--closed i { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #6b7a8c; cursor: pointer; transition: background 120ms, color 120ms; }
+.side-menu__group:hover { background: #edf2f8; }
+.side-menu__head button:hover, .side-menu--closed button:hover i { background: #e3eafc; color: var(--active-bg); }
+/* 접으면 세로로 긴 상자에 메뉴 이름을 눕혀 보여줍니다. 66px은 상단 헤더와 위아래 여백입니다. */
+.side-menu--closed { flex: 0 0 38px; height: calc(100vh - 66px); }
+.side-menu--closed button { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 4px; border: 0; background: transparent; cursor: pointer; }
+.side-menu--closed span { color: #111; font-size: 13px; font-weight: 700; white-space: nowrap; writing-mode: vertical-rl; text-orientation: sideways; }
+.side-menu--closed button:hover span { color: var(--active-bg); }
 .side-menu nav { padding: 6px; overflow-y: auto; }
 .side-menu__group { display: flex; align-items: center; gap: 4px; width: 100%; padding: 5px 4px; border: 0; border-radius: 5px; background: transparent; color: #55626f; font-size: 12px; font-weight: 500; text-align: left; cursor: pointer; }
 .side-menu__group[aria-expanded='false'] svg { transform: rotate(-90deg); }
 .side-menu__item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px 5px 22px; border: 0; border-radius: 5px; background: transparent; color: #222; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer; }
-.side-menu__item i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: #3f86d6; }
+.side-menu__item i { flex-shrink: 0; width: 8px; height: 8px; border: 1.5px solid #3f86d6; border-radius: 50%; }
 .side-menu__item:not([aria-current]):hover { background: #f1f5fa; }
 .side-menu__item.is-open { color: var(--active-bg); font-weight: 700; }
-.side-menu__item.is-open i { box-shadow: 0 0 0 3px #d3e3f7; }
+.side-menu__item.is-open i { background: #3f86d6; box-shadow: 0 0 0 3px #d3e3f7; }
 .side-menu__item[aria-current] { background: var(--active-bg); color: var(--active-text); }
-.side-menu__item[aria-current] i { background: #fff; box-shadow: none; }
+.side-menu__item[aria-current] i { border-color: #fff; background: #fff; box-shadow: none; }
 .side-menu__group.has-current { color: var(--active-bg); font-weight: 700; }
 
 /* 화면 탭 */
@@ -219,6 +225,8 @@ textarea { resize: vertical; }
 
 /* 프로필 */
 .profile { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; max-width: 1120px; padding-top: 6px; }
+.profile__side { text-align: center; }
+.profile__side .avatar--large { margin: 0 auto; }
 .profile__side h2 { margin: 12px 0 0; font-size: 22px; }
 .profile__side p { margin: 2px 0 12px; color: #55626f; font-size: 14px; }
 .profile__side .button { width: 100%; }
@@ -256,8 +264,11 @@ textarea { resize: vertical; }
 .heatmap__legend { display: flex; align-items: center; gap: 3px; }
 .timeline h4 { margin: 10px 0 2px; color: #55626f; font-size: 12px; }
 .timeline ul { margin: 0; padding: 0; list-style: none; }
-.timeline li { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid #eceff3; }
-.timeline li > span { flex: 1; min-width: 0; }
+.timeline li { border-bottom: 1px solid #eceff3; }
+.timeline button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 4px; border: 0; border-radius: 4px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.timeline button:hover { background: #f1f5fa; }
+.timeline button:hover strong { color: var(--active-bg); text-decoration: underline; }
+.timeline button > span { flex: 1; min-width: 0; }
 .timeline em { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid #cfd8e2; border-radius: 9px; color: #55626f; font-size: 10px; font-style: normal; white-space: nowrap; }
 .timeline time { color: #55626f; font-variant-numeric: tabular-nums; }
 .timeline__icon { flex-shrink: 0; color: #2a6ab2; }
@@ -288,7 +299,9 @@ textarea { resize: vertical; }
   .topbar__spacer { display: none; }
   .app-body { flex-direction: column; }
   .side-menu { position: static; flex: none; align-self: stretch; max-height: 260px; margin-bottom: 0; }
-  .side-menu--closed { align-self: flex-start; }
+  .side-menu--closed { height: 38px; }
+  .side-menu--closed button { flex-direction: row; }
+  .side-menu--closed span { writing-mode: horizontal-tb; }
   .document-meta--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .document-meta--four > div { grid-column-start: auto; }
   .profile { grid-template-columns: minmax(0, 1fr); }

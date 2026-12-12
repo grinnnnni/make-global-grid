@@ -77,7 +77,7 @@ function Heatmap({ year, activities }: { year: string; activities: Activity[] })
 
 export function ProfilePage() {
   const { data } = useStore();
-  const { openPage } = useWorkspace();
+  const { openPage, openDocument } = useWorkspace();
   const [code, setCode] = useState(currentUser.code);
   const [year, setYear] = useState('2025');
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -146,9 +146,11 @@ export function ProfilePage() {
                   const Icon = icons[kind];
                   return (
                     <li key={key}>
-                      <Icon size={15} className={`timeline__icon timeline__icon--${kind}`} />
-                      <span><strong>{document.title}</strong> {kind === '작성' ? '임시저장' : kind === '기안' ? '결재 올림' : `${kind} 처리`} <em>{document.category}</em></span>
-                      <time>{date.slice(5)}</time>
+                      <button type="button" title="문서 열기" onClick={() => openDocument(document)}>
+                        <Icon size={15} className={`timeline__icon timeline__icon--${kind}`} />
+                        <span><strong>{document.title}</strong> {kind === '작성' ? '임시저장' : kind === '기안' ? '결재 올림' : `${kind} 처리`} <em>{document.category}</em></span>
+                        <time>{date.slice(5)}</time>
+                      </button>
                     </li>
                   );
                 })}

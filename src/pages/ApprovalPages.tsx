@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { CircleCheck, CircleX, PencilLine, RotateCcw } from 'lucide-react';
 import { ErpDataGrid, type GridAction, type GridColumn, type GridFilter } from '../components/ErpDataGrid';
 import { LookupDialog } from '../components/LookupDialog';
@@ -110,12 +110,28 @@ function approvalFacts(row: DocumentRow): Array<[label: string, value: string]> 
 
 function DocumentList({ status, actions }: { status: DocumentRow['status']; actions?: GridAction<DocumentRow>[] }) {
   const { data, decide } = useStore();
-  const { notify, confirm } = useWorkspace();
+  const { notify, confirm, linkedDocument, clearLinkedDocument } = useWorkspace();
+  const [link, setLink] = useState<{ id?: number; count: number }>({ count: 0 });
+  const viewRef = useRef<HTMLElement>(null);
   const [openId, setOpenId] = useState<number | null>(null);
   const [opinion, setOpinion] = useState('');
   const rows = useMemo(() => data.documents.filter((row) => row.status === status), [data.documents, status]);
   const open = rows.find((row) => row.id === openId);
   const waiting = status === '결재중';
+
+  // 다른 화면에서 문서를 눌러 들어오면 그 문서를 펼칩니다.
+  useEffect(() => {
+    if (linkedDocument?.status !== status) return;
+    const { id } = linkedDocument;
+    if (id !== openId) setOpinion('');
+    setOpenId(id);
+    setLink(({ count }) => ({ id, count: count + 1 }));
+    clearLinkedDocument();
+  }, [linkedDocument]);
+
+  useEffect(() => {
+    if (link.count > 0) viewRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [link]);
 
   async function process(targets: DocumentRow[], result: '승인' | '반려') {
     if (targets.length === 0) return notify('처리할 문서를 선택해 주세요.');
@@ -134,14 +150,16 @@ function DocumentList({ status, actions }: { status: DocumentRow['status']; acti
 
   return (
     <div className="grid-stack">
+      {/* key를 바꿔 검색 조건을 처음으로 돌립니다. 남아 있던 조건 때문에 펼친 문서가 목록에서 빠지지 않게 합니다. */}
       <ErpDataGrid
+        key={link.count} selectedKey={link.id}
         headerTone="blue" rowIndicator checkable={waiting || actions !== undefined} rowKey="id" rows={rows}
         columns={status === '승인' || status === '반려' ? decidedColumns : columns}
         filters={filters} actions={waiting ? waitingActions : actions} height={300} resizable exportName={`${status} 문서`}
         onRowClick={(row) => { if (row.id !== openId) setOpinion(''); setOpenId(row.id); }} onSearch={() => setOpenId(null)} emptyMessage="문서가 없습니다."
       />
       {open ? (
-        <article className="detail-panel document-view" key={open.id}>
+        <article className="detail-panel document-view" key={open.id} ref={viewRef}>
           <header><h2>{open.title}</h2><StatusBadge value={open.status} /></header>
           <dl className="document-meta document-meta--four">
             <div><dt>문서번호</dt><dd>{open.id}</dd></div>

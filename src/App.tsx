@@ -2,11 +2,13 @@ import { useMemo, useRef, useState } from 'react';
 import { Bell, ChevronDown } from 'lucide-react';
 import { ConfirmDialog, PageTabs, SideMenu, UserMenu, type Confirmation } from './layout';
 import { findMenuPath, menus } from './menu';
+import type { DocumentRow } from './data/types';
 import { pages } from './pages';
 import { useStore } from './store';
 import { currentUser, WorkspaceContext, type Workspace } from './workspace';
 
 const HOME_PAGE = '품의 등록';
+const documentPages: Record<DocumentRow['status'], string> = { 임시저장: '임시 보관함', 결재중: '결재 대기함', 승인: '결재 완료함', 반려: '반려함' };
 
 function App() {
   const { data, dirty, saveFailed } = useStore();
@@ -18,6 +20,7 @@ function App() {
   const [tabs, setTabs] = useState([HOME_PAGE]);
   const [page, setPage] = useState<string | undefined>(HOME_PAGE);
   const [draftId, setDraftId] = useState<number | null>(null);
+  const [linkedDocument, setLinkedDocument] = useState<DocumentRow | null>(null);
 
   const currentMenu = menus.find((menu) => menu.title === topMenu) ?? menus[0];
   const waiting = data.documents.filter((row) => row.status === '결재중' && row.approver === currentUser.name).length;
@@ -29,6 +32,11 @@ function App() {
     if (menu) setTopMenu(menu);
   }
 
+  function openPage(name: string) {
+    setTabs((current) => current.includes(name) ? current : [...current, name]);
+    showPage(name);
+  }
+
   const workspace = useMemo((): Workspace => ({
     notify(message) {
       window.clearTimeout(noticeTimer.current);
@@ -38,13 +46,16 @@ function App() {
     confirm: (message, label = '확인') => new Promise((resolve) => {
       setConfirmation({ message, label, resolve: (confirmed) => { setConfirmation(null); resolve(confirmed); } });
     }),
-    openPage(name) {
-      setTabs((current) => current.includes(name) ? current : [...current, name]);
-      showPage(name);
-    },
+    openPage,
     draftId,
     openDraft: setDraftId,
-  }), [draftId]);
+    openDocument(document) {
+      setLinkedDocument(document);
+      openPage(documentPages[document.status]);
+    },
+    linkedDocument,
+    clearLinkedDocument: () => setLinkedDocument(null),
+  }), [draftId, linkedDocument]);
 
   // 같은 대메뉴를 다시 누르면 왼쪽 메뉴를 접거나 폅니다.
   function selectTopMenu(title: string) {
