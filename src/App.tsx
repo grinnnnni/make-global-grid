@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bell, ChevronDown } from 'lucide-react';
 import { ConfirmDialog, PageTabs, SideMenu, UserMenu, type Confirmation } from './layout';
 import { findMenuPath, menus } from './menu';
@@ -21,6 +21,9 @@ function App() {
   const [page, setPage] = useState<string | undefined>(HOME_PAGE);
   const [draftId, setDraftId] = useState<number | null>(null);
   const [linkedDocument, setLinkedDocument] = useState<DocumentRow | null>(null);
+
+  // 브라우저 탭과 인쇄물의 제목에 지금 보는 화면 이름이 나오게 합니다.
+  useEffect(() => { document.title = page ? `GovGrid | ${page}` : 'GovGrid'; }, [page]);
 
   const currentMenu = menus.find((menu) => menu.title === topMenu) ?? menus[0];
   const waiting = data.documents.filter((row) => row.status === '결재중' && row.approver === currentUser.name).length;

@@ -339,7 +339,13 @@ textarea { resize: vertical; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+/* 전표는 용지 여백을 없애 브라우저가 찍는 날짜와 주소를 빼고, 대신 전표에 여백을 둡니다. */
+@page voucher { margin: 0; }
 @media print {
+  .voucher-slip { page: voucher; max-width: none; margin: 12mm; }
+  .voucher-slip .document-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 인쇄 설정의 배경 그래픽을 켜도 전표와 보고서는 배경색 없이 선과 글자만 인쇄합니다. */
+  :is(.voucher-slip, .report) :is(th, td, dt) { background: none !important; }
   .topbar, .side-menu, .page-tabs, .page-heading, .button-row, .toast { display: none !important; }
   .app-body, .workspace, .report { padding: 0; border: 0; background: #fff; }
   .workspace:has(.voucher-slip) .erp-grid { display: none; }
