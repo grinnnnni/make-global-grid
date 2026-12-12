@@ -14,17 +14,17 @@
 .erp-grid .filter-field--wide { grid-column: span 2; }
 .erp-grid .filter-field__label { flex: 0 0 50px; white-space: nowrap; }
 .erp-grid .filter-field > span:last-child { position: relative; flex: 1; min-width: 0; }
-.erp-grid .filter-field input, .erp-grid .filter-field select { display: block; width: 100%; height: 24px; min-width: 0; padding: 0 6px; border: 1px solid #bcc8d6; border-radius: 3px; outline: none; background: #fff; box-shadow: inset 0 1px 2px rgb(31 55 90 / 16%), 0 1px 0 #fff; color: #111; font: inherit; font-weight: 500; }
+.erp-grid .filter-field input, .erp-grid .filter-field select { display: block; width: 100%; height: 24px; min-width: 0; padding: 0 6px; border: 1px solid #c3d0ea; border-radius: 6px; outline: none; background: #fff; box-shadow: inset 0 1px 2px rgb(31 63 150 / 10%); color: #111; font: inherit; font-weight: 500; }
 .erp-grid .filter-field input::placeholder { color: #66727e; font-weight: 400; }
-.erp-grid .filter-field input:hover, .erp-grid .filter-field select:hover { border-color: #8fa6c2; }
-.erp-grid .filter-field input:focus, .erp-grid .filter-field select:focus { border-color: #1f67ab; box-shadow: 0 0 0 2px rgb(31 103 171 / 30%); }
-.erp-grid .select-wrap select { appearance: none; background: linear-gradient(#fff, #edf2f8); box-shadow: 0 1px 1px rgb(31 55 90 / 10%); padding-right: 22px; }
+.erp-grid .filter-field input:hover, .erp-grid .filter-field select:hover { border-color: #7d9bec; }
+.erp-grid .filter-field input:focus, .erp-grid .filter-field select:focus { border-color: #3f6fe0; box-shadow: 0 0 0 3px rgb(64 110 235 / 20%); }
+.erp-grid .select-wrap select { appearance: none; background: #f6f9ff; box-shadow: none; padding-right: 22px; }
 .erp-grid .select-wrap svg { position: absolute; top: 5px; right: 5px; color: #2b3744; pointer-events: none; }
 .erp-grid .date-range { display: flex; align-items: center; gap: 4px; }
 .erp-grid .date-range input { flex: 1; }
 .erp-grid .lookup-field input { padding-right: 28px; }
-.erp-grid .lookup-field button { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-left: 1px solid #bcc8d6; border-radius: 0 2px 2px 0; background: linear-gradient(#fff, #dde6f1); color: #1b4f86; cursor: pointer; }
-.erp-grid .lookup-field button:hover { background: #2467a8; color: #fff; }
+.erp-grid .lookup-field button { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-left: 1px solid #d3ddf2; border-radius: 0 5px 5px 0; background: #eaf0fd; color: #1f3f96; cursor: pointer; }
+.erp-grid .lookup-field button:hover { background: linear-gradient(100deg, #1f3f96, #2f6be0); color: #fff; }
 .erp-grid .lookup-field button:focus-visible { outline: 2px solid #1f67ab; }
 
 /* 버튼 줄 */
