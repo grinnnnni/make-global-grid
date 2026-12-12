@@ -1,0 +1,135 @@
+.erp-grid { min-width: 0; }
+.erp-grid, .erp-grid *, .erp-grid *::before { box-sizing: border-box; }
+
+/* 검색 조건 */
+.erp-grid .filter-panel { margin-bottom: 8px; border: 1px solid #a9bbd0; background: #f7f9fc; }
+.erp-grid .filter-group { display: flex; }
+.erp-grid .filter-group + .filter-group { border-top: 1px solid #c9d5e3; }
+.erp-grid .filter-group__name { display: flex; flex: 0 0 74px; align-items: center; justify-content: center; border-right: 1px solid #c9d5e3; background: #dfe8f8; color: #1f3f96; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.erp-grid .filter-group__fields { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 14px; min-width: 0; padding: 5px 10px; }
+.erp-grid .filter-field { display: flex; min-width: 0; align-items: center; gap: 6px; color: #1c2733; font-size: 12px; font-weight: 700; }
+.erp-grid .filter-field--wide { grid-column: span 2; }
+.erp-grid .filter-field__label { flex: 0 0 50px; white-space: nowrap; }
+.erp-grid .filter-field > span:last-child { position: relative; flex: 1; min-width: 0; }
+.erp-grid .filter-field input, .erp-grid .filter-field select { display: block; width: 100%; height: 24px; min-width: 0; padding: 0 6px; border: 1px solid #8c9bab; border-radius: 2px; outline: none; background: #fff; color: #111; font: inherit; font-weight: 500; }
+.erp-grid .filter-field input::placeholder { color: #66727e; font-weight: 400; }
+.erp-grid .filter-field input:focus, .erp-grid .filter-field select:focus { border-color: #1f67ab; box-shadow: 0 0 0 2px rgb(31 103 171 / 30%); }
+.erp-grid .select-wrap select { appearance: none; padding-right: 22px; }
+.erp-grid .select-wrap svg { position: absolute; top: 5px; right: 5px; color: #2b3744; pointer-events: none; }
+.erp-grid .date-range { display: flex; align-items: center; gap: 4px; }
+.erp-grid .date-range input { flex: 1; }
+.erp-grid .lookup-field input { padding-right: 28px; }
+.erp-grid .lookup-field button { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-left: 1px solid #8c9bab; background: #e3ebf5; color: #1b4f86; cursor: pointer; }
+.erp-grid .lookup-field button:hover { background: #2467a8; color: #fff; }
+.erp-grid .lookup-field button:focus-visible { outline: 2px solid #1f67ab; }
+
+/* 버튼 줄 */
+.erp-grid .grid-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.erp-grid .action-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 23px; padding: 0 8px; border: 1px solid #d0d0d0; border-radius: 2px; background: #fff; color: #222; font: inherit; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.erp-grid .action-button:hover { border-color: #4778b4; background: #f3f8fe; }
+.erp-grid .action-button svg { width: 13px; height: 13px; color: #666; }
+.erp-grid .action-button--search { border-color: #1b5690; background: #2467a8; color: #fff; }
+.erp-grid .action-button--search:hover { background: #1b5690; }
+.erp-grid .action-button--search svg { color: #fff; }
+.erp-grid .filter-toggle { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; padding: 3px 4px; border: 0; background: transparent; color: #33465a; font: inherit; font-size: 12px; cursor: pointer; }
+.erp-grid .filter-toggle:hover { color: #1f67ab; }
+.erp-grid .filter-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.erp-grid .action-button--green svg { color: #2e9e4f; }
+.erp-grid .action-button--red svg { color: #d9463e; }
+.erp-grid .grid-heading { display: flex; align-items: baseline; gap: 9px; margin-bottom: 6px; }
+.erp-grid .grid-heading h2 { margin: 0; color: #222; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.erp-grid .grid-heading p { min-width: 0; margin: 0; overflow: hidden; color: #777; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 그리드 */
+.erp-grid .grid-frame { border: 1px solid #d5d5d5; background: #fff; }
+.erp-grid .grid-scroll { overflow: auto; }
+.erp-grid .data-table { width: max(100%, var(--table-width)); height: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; color: #111; font-size: 11.5px; font-weight: 500; letter-spacing: -0.3px; line-height: 1.2; }
+.erp-grid .data-table th, .erp-grid .data-table td { overflow: hidden; border-right: 1px solid #e1e1e1; text-overflow: ellipsis; white-space: nowrap; }
+.erp-grid .data-table th { position: sticky; z-index: 2; top: 0; height: 36px; padding: 0 4px; border-bottom: 2px solid #648ec2; background: #f2f2f2; font-weight: 700; text-align: center; }
+.erp-grid .data-table td { height: 21.5px; padding: 0 4px; border-bottom: 1px solid #e4e4e4; background: #f9f9f9; }
+.erp-grid .data-table .align-left { text-align: left; }
+.erp-grid .data-table .align-center { text-align: center; }
+.erp-grid .data-table .align-right { text-align: right; font-variant-numeric: tabular-nums; }
+.erp-grid .data-table .data-row { cursor: default; }
+.erp-grid .data-table .data-row:hover td { background: #edf5ff; }
+.erp-grid .data-table .data-row.is-selected td { background: #cfe5ff; }
+.erp-grid .sort-button { display: inline-flex; max-width: 100%; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+
+/* 파란 헤더 */
+.erp-grid--blue .data-table th { height: 33px; border-right-color: #bcc7d3; border-bottom: 1px solid #3a6faf; background: #4778b4; color: #fff; }
+.erp-grid--blue .data-table td { background: #fff; }
+.erp-grid .data-table .data-row.is-selected .row-indicator { background: #ffc34d; }
+
+/* 편집 칸 */
+.erp-grid .data-table td.is-editing { padding: 0 1px; }
+.erp-grid .cell-input { display: block; width: 100%; height: 19px; min-width: 0; margin: 0; padding: 0 3px; border: 1px solid transparent; border-radius: 1px; outline: none; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; }
+.erp-grid select.cell-input { padding: 0; text-align-last: center; cursor: pointer; }
+.erp-grid .cell-input:hover { border-color: #9db4cd; background: #fff; }
+.erp-grid .cell-input:focus { border-color: #1f67ab; background: #fff; }
+.erp-grid .data-row { scroll-margin: 42px 0 26px; }
+.erp-grid .data-table .data-row.is-new:not(.is-selected) td { background: #fff8e1; }
+.erp-grid .data-table .check-cell { padding: 0; text-align: center; text-overflow: clip; }
+.erp-grid .data-table input[type='checkbox'] { display: block; width: 13px; height: 13px; margin: 0 auto; accent-color: #2467a8; cursor: pointer; }
+
+/* 돋보기 칸 */
+.erp-grid .data-table .lookup-cell { padding: 0; text-align: center; }
+.erp-grid .lookup-cell button { display: inline-grid; place-items: center; width: 100%; height: 20px; padding: 0; border: 0; background: transparent; color: #222; vertical-align: middle; cursor: pointer; }
+.erp-grid .lookup-cell button:hover { color: #2467b0; }
+.erp-grid .data-table .empty-cell { height: 80px; color: #777; text-align: center; }
+.erp-grid .data-table .filler-row td { height: auto; padding: 0; border: 0; background: #fff; }
+
+/* 합계 행 */
+.erp-grid .data-table tfoot td { position: sticky; z-index: 2; bottom: 0; height: 22px; border-top: 2px solid #d9dce0; border-right: 0; border-bottom: 0; background: #fff; color: #e8262a; font-style: italic; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 높이 조절 손잡이 */
+.erp-grid .grid-resizer { display: grid; place-items: center; height: 9px; cursor: row-resize; touch-action: none; }
+.erp-grid .grid-resizer::before { width: 22px; height: 2px; background: #7ea2ce; content: ''; }
+.erp-grid .grid-resizer:hover::before { width: 44px; background: #4778b4; }
+.erp-grid :is(.grid-scroll, .grid-resizer, .sort-button, .lookup-cell button, .action-button):focus-visible { outline: 2px solid #2c77b5; outline-offset: -2px; }
+.erp-grid--blue .data-table .sort-button:focus-visible { outline-color: #fff; }
+
+/* 돋보기 팝업 */
+.erp-lookup { width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid #2f5f9b; border-radius: 4px; background: #fff; color: #111; box-shadow: 0 12px 36px rgb(20 40 65 / 30%); font-family: inherit; font-size: 12px; }
+.erp-lookup::backdrop { background: rgb(20 32 48 / 40%); }
+.erp-lookup, .erp-lookup * { box-sizing: border-box; }
+.erp-lookup__head { display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 8px 0 14px; background: #4778b4; color: #fff; }
+.erp-lookup__head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+.erp-lookup__head button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: #fff; cursor: pointer; }
+.erp-lookup__head button:hover { background: rgb(255 255 255 / 20%); }
+.erp-lookup__search { position: relative; padding: 10px 12px; background: #f1f5fa; }
+.erp-lookup__search svg { position: absolute; top: 20px; left: 22px; color: #2b3744; }
+.erp-lookup__search input { width: 100%; height: 34px; padding: 0 10px 0 32px; border: 1px solid #8c9bab; border-radius: 4px; background: #fff; color: #111; font: inherit; font-size: 13px; }
+.erp-lookup__search input::placeholder { color: #66727e; }
+.erp-lookup__list { height: 260px; overflow: auto; border-top: 1px solid #a9bbd0; border-bottom: 1px solid #a9bbd0; }
+.erp-lookup table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.erp-lookup th { position: sticky; top: 0; height: 30px; border-right: 1px solid #d5d5d5; border-bottom: 2px solid #648ec2; background: #f2f2f2; font-weight: 700; }
+.erp-lookup td { height: 28px; padding: 0 10px; overflow: hidden; border-right: 1px solid #e1e1e1; border-bottom: 1px solid #e4e4e4; text-overflow: ellipsis; white-space: nowrap; }
+.erp-lookup tbody tr { cursor: pointer; }
+.erp-lookup tbody tr:is(:hover, :focus-visible) { outline: none; background: #cfe5ff; }
+.erp-lookup tbody tr.is-empty { background: #fff; cursor: default; }
+.erp-lookup .is-empty td { height: 80px; color: #555; text-align: center; }
+.erp-lookup__foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #4d5966; }
+.erp-lookup__foot button { height: 28px; padding: 0 16px; border: 1px solid #8c9bab; border-radius: 3px; background: #fff; color: #111; font: inherit; font-weight: 500; cursor: pointer; }
+.erp-lookup__foot button:hover { background: #f1f5fa; }
+
+/* 페이지 이동 (pageSize 지정 시) */
+.erp-grid .grid-footer { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; border-top: 1px solid #d5d5d5; background: #fff; color: #666; font-size: 12px; }
+.erp-grid .grid-footer__summary { flex-shrink: 0; }
+.erp-grid .grid-footer__summary strong { color: #222; }
+.erp-grid .grid-footer__custom { flex: 1; min-width: 0; }
+.erp-grid .pagination { display: flex; align-items: center; gap: 8px; }
+.erp-grid .pagination > span { display: flex; align-items: center; gap: 5px; }
+.erp-grid .pagination > span i { font-style: normal; }
+.erp-grid .pagination button { width: 23px; height: 23px; display: grid; place-items: center; padding: 0; border: 1px solid #d0d0d0; border-radius: 2px; background: #fff; color: #444; cursor: pointer; }
+.erp-grid .pagination button:disabled { color: #c5ccd2; cursor: default; }
+
+@media (max-width: 720px) {
+  .erp-grid .filter-group { display: block; }
+  .erp-grid .filter-group__name { justify-content: flex-start; padding: 4px 10px; border-right: 0; }
+  .erp-grid .filter-group__fields { grid-template-columns: minmax(0, 1fr); }
+  .erp-grid .filter-field--wide { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-grid *, .erp-grid *::before, .erp-grid *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
