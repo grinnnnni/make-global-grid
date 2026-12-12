@@ -103,7 +103,7 @@
 .erp-lookup__head button:hover { background: rgb(255 255 255 / 20%); }
 .erp-lookup__search { position: relative; padding: 10px 12px; background: #f1f5fa; }
 .erp-lookup__search svg { position: absolute; top: 20px; left: 22px; color: #2b3744; }
-.erp-lookup__search input { width: 100%; height: 34px; padding: 0 10px 0 32px; border: 1px solid #8c9bab; border-radius: 4px; background: #fff; color: #111; font: inherit; font-size: 13px; }
+.erp-lookup .erp-lookup__search input { width: 100%; height: 34px; padding: 0 10px 0 32px; border: 1px solid #c3d0ea; border-radius: 6px; background: #fff; box-shadow: inset 0 1px 2px rgb(31 63 150 / 10%); color: #111; font: inherit; font-size: 13px; }
 .erp-lookup__search input::placeholder { color: #66727e; }
 .erp-lookup__list { height: 260px; overflow: auto; border-top: 1px solid #a9bbd0; border-bottom: 1px solid #a9bbd0; }
 .erp-lookup table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }

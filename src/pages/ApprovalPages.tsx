@@ -176,8 +176,8 @@ function DocumentList({ status, actions }: { status: DocumentRow['status']; acti
           {waiting && (
             <div className="document-view__decide">
               <label><span>결재 의견 (반려할 때 필수)</span><textarea rows={2} value={opinion} onChange={(event) => setOpinion(event.target.value)} /></label>
-              <button type="button" className="button button--primary" onClick={() => process([open], '승인')}>승인</button>
-              <button type="button" className="button button--danger" onClick={() => process([open], '반려')}>반려</button>
+              <button type="button" className="button button--green" onClick={() => process([open], '승인')}><CircleCheck size={14} />승인</button>
+              <button type="button" className="button button--red" onClick={() => process([open], '반려')}><CircleX size={14} />반려</button>
             </div>
           )}
         </article>
