@@ -75,25 +75,28 @@ button { font: inherit; }
 .side-menu__item.is-open { color: var(--active-bg); font-weight: 700; }
 .side-menu__item.is-open i { background: #3f86d6; box-shadow: 0 0 0 3px #d3e3f7; }
 .side-menu__item[aria-current] { background: var(--active-bg); color: var(--active-text); }
-.side-menu__item[aria-current] i { border-color: #fff; background: #fff; box-shadow: none; }
+.side-menu__item[aria-current] i { border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 35%); }
 .side-menu__group.has-current { color: var(--active-bg); font-weight: 700; }
 
 /* 화면 탭 */
 .page-tabs { display: flex; align-items: flex-end; height: 38px; border-bottom: 1px solid #b9c3cf; }
-.page-tabs__list { display: flex; flex: 0 1 auto; align-items: flex-end; gap: 2px; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.page-tabs__list { display: flex; flex: 0 1 auto; align-items: flex-end; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .page-tabs__list::-webkit-scrollbar { display: none; }
-.page-tab { display: flex; flex-shrink: 0; align-items: center; height: 37px; border: 1px solid #b9c3cf; border-bottom: 0; border-radius: 5px 5px 0 0; background: #e4e9ef; }
-.page-tab button { height: 100%; border: 0; background: transparent; color: #444; font-weight: 500; white-space: nowrap; cursor: pointer; }
+/* 서류함의 파일 탭처럼 조금씩 겹쳐 꽂힌 모양입니다. */
+.page-tab { position: relative; display: flex; flex-shrink: 0; align-items: center; height: 37px; padding-right: 5px; border: 1px solid #b9c7e2; border-bottom: 0; border-radius: 10px 10px 0 0; background: linear-gradient(#eef3fd, #dde6f6); transition: background 150ms; }
+.page-tab + .page-tab { margin-left: -5px; box-shadow: -2px 0 4px rgb(31 63 150 / 10%); }
+.page-tab:not(.is-active):hover { background: #f6f9ff; }
+.page-tab button { height: 100%; border: 0; background: transparent; color: #43537a; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .page-tab button:first-child { padding: 0 6px 0 14px; }
-.page-tab.is-active { border-top: 4px solid var(--active-bg); background: #fff; }
+.page-tab.is-active { z-index: 1; border-top: 4px solid var(--active-bg); background: #fff; box-shadow: 0 0 8px rgb(31 63 150 / 18%); }
 .page-tab.is-active button:first-child { padding: 0 10px 0 18px; color: var(--active-bg); font-size: 14px; font-weight: 700; }
-.page-tab .page-tab__close { display: grid; place-items: center; width: 24px; padding: 0; color: #666; }
-.page-tab .page-tab__close:hover { color: #c0392b; }
+.page-tab .page-tab__close { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 50%; color: #66759a; }
+.page-tab .page-tab__close:hover { background: #fdeae8; color: #c0392b; }
 .page-tabs__move, .page-tabs__close-all { display: flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 3px; height: 28px; border: 0; background: transparent; color: #44525f; white-space: nowrap; cursor: pointer; }
 .page-tabs__move { width: 24px; padding: 0; }
 .page-tabs__move:disabled { color: #b8c1cb; cursor: default; }
-.page-tabs__close-all { height: 28px; margin: 0 0 5px auto; padding: 0 12px; border: 1px solid #7d8fa3; border-radius: 4px; background: #fff; color: #1c2733; font-size: 13px; font-weight: 700; }
-.page-tabs__close-all:hover { border-color: #c0392b; background: #fdf0ee; color: #b02a1e; }
+.page-tabs__close-all { height: 28px; margin: 0 0 5px auto; padding: 0 12px; border: 1px solid #9db2e3; border-radius: 8px; background: #f6f9ff; color: #24365e; font-size: 13px; font-weight: 700; transition: border-color 150ms, background 150ms, color 150ms, box-shadow 150ms; }
+.page-tabs__close-all:hover { border-color: #e58b84; background: #fff7f6; color: #b02a1e; box-shadow: 0 0 0 3px rgb(217 70 62 / 10%), 0 4px 12px rgb(176 42 30 / 12%); }
 .page-empty { margin: 0; padding: 80px 16px; color: #4d5966; font-size: 13px; text-align: center; }
 
 /* 상세 그리드 펼침 */
@@ -102,13 +105,14 @@ button { font: inherit; }
 @keyframes detail-open { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
 
 /* 공통 입력과 버튼 */
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 28px; padding: 0 14px; border: 1px solid #8c9bab; border-radius: 3px; background: #fff; color: #111; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.button:hover { background: #f1f5fa; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 28px; padding: 0 14px; border: 1px solid #d3ddf2; border-radius: 8px; background: #f6f9ff; color: #24365e; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color 150ms, background 150ms, color 150ms, box-shadow 150ms; }
+.button:hover { border-color: #7d9bec; background: #fff; color: #1f3f96; box-shadow: 0 0 0 3px rgb(64 110 235 / 12%), 0 4px 12px rgb(31 63 150 / 14%); }
+.button:active:not(:disabled) { box-shadow: 0 0 0 2px rgb(64 110 235 / 22%); }
 .button:disabled { opacity: 0.5; cursor: default; }
-.button--primary { border-color: #1b5690; background: #2467a8; color: #fff; font-weight: 700; }
-.button--primary:hover { background: #1b5690; }
-.button--danger { border-color: #c0392b; color: #b02a1e; font-weight: 700; }
-.button--danger:hover { background: #fdf0ee; }
+.button--primary { border-color: transparent; background: linear-gradient(100deg, #1f3f96, #2f6be0) border-box; color: #fff; box-shadow: 0 2px 8px rgb(47 107 224 / 32%); font-weight: 700; }
+.button--primary:hover { border-color: transparent; background: linear-gradient(100deg, #2449ac, #3a75e8) border-box; color: #fff; box-shadow: 0 0 0 3px rgb(64 110 235 / 18%), 0 4px 16px rgb(47 107 224 / 45%); }
+.button--danger { border-color: #efc2be; background: #fff7f6; color: #b02a1e; font-weight: 700; }
+.button--danger:hover { border-color: #e58b84; background: #fff7f6; color: #b02a1e; box-shadow: 0 0 0 3px rgb(217 70 62 / 10%), 0 4px 12px rgb(176 42 30 / 12%); }
 .button--small { height: 22px; padding: 0 8px; }
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 :is(.button, .side-menu button, .page-tabs button, .user-menu button, .profile button, .global-nav__item, .brand, .topbar-icon):focus-visible { outline: 2px solid #5b9be0; outline-offset: -2px; }

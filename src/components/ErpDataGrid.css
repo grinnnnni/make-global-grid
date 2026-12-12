@@ -14,25 +14,27 @@
 .erp-grid .filter-field--wide { grid-column: span 2; }
 .erp-grid .filter-field__label { flex: 0 0 50px; white-space: nowrap; }
 .erp-grid .filter-field > span:last-child { position: relative; flex: 1; min-width: 0; }
-.erp-grid .filter-field input, .erp-grid .filter-field select { display: block; width: 100%; height: 24px; min-width: 0; padding: 0 6px; border: 1px solid #8c9bab; border-radius: 2px; outline: none; background: #fff; color: #111; font: inherit; font-weight: 500; }
+.erp-grid .filter-field input, .erp-grid .filter-field select { display: block; width: 100%; height: 24px; min-width: 0; padding: 0 6px; border: 1px solid #bcc8d6; border-radius: 3px; outline: none; background: #fff; box-shadow: inset 0 1px 2px rgb(31 55 90 / 16%), 0 1px 0 #fff; color: #111; font: inherit; font-weight: 500; }
 .erp-grid .filter-field input::placeholder { color: #66727e; font-weight: 400; }
+.erp-grid .filter-field input:hover, .erp-grid .filter-field select:hover { border-color: #8fa6c2; }
 .erp-grid .filter-field input:focus, .erp-grid .filter-field select:focus { border-color: #1f67ab; box-shadow: 0 0 0 2px rgb(31 103 171 / 30%); }
-.erp-grid .select-wrap select { appearance: none; padding-right: 22px; }
+.erp-grid .select-wrap select { appearance: none; background: linear-gradient(#fff, #edf2f8); box-shadow: 0 1px 1px rgb(31 55 90 / 10%); padding-right: 22px; }
 .erp-grid .select-wrap svg { position: absolute; top: 5px; right: 5px; color: #2b3744; pointer-events: none; }
 .erp-grid .date-range { display: flex; align-items: center; gap: 4px; }
 .erp-grid .date-range input { flex: 1; }
 .erp-grid .lookup-field input { padding-right: 28px; }
-.erp-grid .lookup-field button { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-left: 1px solid #8c9bab; background: #e3ebf5; color: #1b4f86; cursor: pointer; }
+.erp-grid .lookup-field button { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-left: 1px solid #bcc8d6; border-radius: 0 2px 2px 0; background: linear-gradient(#fff, #dde6f1); color: #1b4f86; cursor: pointer; }
 .erp-grid .lookup-field button:hover { background: #2467a8; color: #fff; }
 .erp-grid .lookup-field button:focus-visible { outline: 2px solid #1f67ab; }
 
 /* 버튼 줄 */
 .erp-grid .grid-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
-.erp-grid .action-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 23px; padding: 0 8px; border: 1px solid #d0d0d0; border-radius: 2px; background: #fff; color: #222; font: inherit; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.erp-grid .action-button:hover { border-color: #4778b4; background: #f3f8fe; }
+.erp-grid .action-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 25px; padding: 0 11px; border: 1px solid #d3ddf2; border-radius: 8px; background: #f6f9ff; color: #24365e; font: inherit; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: border-color 150ms, background 150ms, color 150ms, box-shadow 150ms; }
+.erp-grid .action-button:hover { border-color: #7d9bec; background: #fff; color: #1f3f96; box-shadow: 0 0 0 3px rgb(64 110 235 / 12%), 0 4px 12px rgb(31 63 150 / 14%); }
+.erp-grid .action-button:active { box-shadow: 0 0 0 2px rgb(64 110 235 / 22%); }
 .erp-grid .action-button svg { width: 13px; height: 13px; color: #666; }
-.erp-grid .action-button--search { border-color: #1b5690; background: #2467a8; color: #fff; }
-.erp-grid .action-button--search:hover { background: #1b5690; }
+.erp-grid .action-button--search { border-color: transparent; background: linear-gradient(100deg, #1f3f96, #2f6be0) border-box; color: #fff; box-shadow: 0 2px 8px rgb(47 107 224 / 32%); }
+.erp-grid .action-button--search:hover { border-color: transparent; background: linear-gradient(100deg, #2449ac, #3a75e8) border-box; color: #fff; box-shadow: 0 0 0 3px rgb(64 110 235 / 18%), 0 4px 16px rgb(47 107 224 / 45%); }
 .erp-grid .action-button--search svg { color: #fff; }
 .erp-grid .filter-toggle { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; padding: 3px 4px; border: 0; background: transparent; color: #33465a; font: inherit; font-size: 12px; cursor: pointer; }
 .erp-grid .filter-toggle:hover { color: #1f67ab; }
@@ -112,8 +114,8 @@
 .erp-lookup tbody tr.is-empty { background: #fff; cursor: default; }
 .erp-lookup .is-empty td { height: 80px; color: #555; text-align: center; }
 .erp-lookup__foot { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #4d5966; }
-.erp-lookup__foot button { height: 28px; padding: 0 16px; border: 1px solid #8c9bab; border-radius: 3px; background: #fff; color: #111; font: inherit; font-weight: 500; cursor: pointer; }
-.erp-lookup__foot button:hover { background: #f1f5fa; }
+.erp-lookup__foot button { height: 28px; padding: 0 16px; border: 1px solid #d3ddf2; border-radius: 8px; background: #f6f9ff; color: #24365e; font: inherit; font-weight: 600; cursor: pointer; transition: border-color 150ms, background 150ms, color 150ms, box-shadow 150ms; }
+.erp-lookup__foot button:hover { border-color: #7d9bec; background: #fff; color: #1f3f96; box-shadow: 0 0 0 3px rgb(64 110 235 / 12%), 0 4px 12px rgb(31 63 150 / 14%); }
 
 /* 페이지 이동 (pageSize 지정 시) */
 .erp-grid .grid-footer { min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; border-top: 1px solid #d5d5d5; background: #fff; color: #666; font-size: 12px; }
@@ -123,7 +125,7 @@
 .erp-grid .pagination { display: flex; align-items: center; gap: 8px; }
 .erp-grid .pagination > span { display: flex; align-items: center; gap: 5px; }
 .erp-grid .pagination > span i { font-style: normal; }
-.erp-grid .pagination button { width: 23px; height: 23px; display: grid; place-items: center; padding: 0; border: 1px solid #d0d0d0; border-radius: 2px; background: #fff; color: #444; cursor: pointer; }
+.erp-grid .pagination button { width: 23px; height: 23px; display: grid; place-items: center; padding: 0; border: 1px solid #d3ddf2; border-radius: 8px; background: #f6f9ff; color: #24365e; cursor: pointer; }
 .erp-grid .pagination button:disabled { color: #c5ccd2; cursor: default; }
 
 @media (max-width: 720px) {
