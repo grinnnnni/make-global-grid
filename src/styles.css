@@ -28,9 +28,12 @@ button { font: inherit; }
 .brand__mark > span { width: 10px; height: 10px; border: 2px solid #fff; }
 .topbar__divider { width: 1px; height: 18px; background: rgb(31 63 150 / 25%); }
 .global-nav { display: flex; align-self: stretch; gap: 22px; margin-left: 14px; }
-.global-nav__item { display: flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; cursor: pointer; border-top: 3px solid transparent; border-bottom: 3px solid transparent; color: var(--topbar-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.global-nav__item:hover { border-bottom-color: rgb(31 63 150 / 35%); }
-.global-nav__item.is-current { border-bottom-color: var(--topbar-text); font-weight: 800; }
+.global-nav__item { position: relative; display: flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--topbar-text); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+/* 밑줄은 화살표(12px)와 그 앞 간격(3px)을 빼고 글자 아래에만 둡니다. */
+.global-nav__item::after { position: absolute; right: 15px; bottom: 0; left: 0; height: 3px; content: ''; }
+.global-nav__item:hover::after { background: rgb(31 63 150 / 35%); }
+.global-nav__item.is-current { font-weight: 800; }
+.global-nav__item.is-current::after { background: var(--topbar-text); }
 .topbar__spacer { flex: 1; }
 .topbar-icon { position: relative; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
 .topbar-icon:hover { background: var(--topbar-hover); }
