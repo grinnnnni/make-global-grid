@@ -266,18 +266,31 @@ textarea { resize: vertical; }
 .heatmap__cell.is-outside { visibility: hidden; }
 .heatmap__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 8px; color: #55626f; font-size: 11px; }
 .heatmap__legend { display: flex; align-items: center; gap: 3px; }
-.timeline h4 { margin: 10px 0 2px; color: #55626f; font-size: 12px; }
-.timeline ul { margin: 0; padding: 0; list-style: none; }
-.timeline li { border-bottom: 1px solid #eceff3; }
-.timeline button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 4px; border: 0; border-radius: 4px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
-.timeline button:hover { background: #f1f5fa; }
-.timeline button:hover strong { color: var(--active-bg); text-decoration: underline; }
-.timeline button > span { flex: 1; min-width: 0; }
-.timeline em { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid #cfd8e2; border-radius: 9px; color: #55626f; font-size: 10px; font-style: normal; white-space: nowrap; }
-.timeline time { color: #55626f; font-variant-numeric: tabular-nums; }
-.timeline__icon { flex-shrink: 0; color: #2a6ab2; }
-.timeline__icon--승인 { color: #1a7a3c; }
-.timeline__icon--반려 { color: #c0282d; }
+/* 최근 활동: 월별 구분선 아래에 세로 줄로 이어진 묶음 */
+.profile__activity { min-width: 0; padding: 6px 2px 0; }
+.profile__activity h3 { margin: 0 0 10px; font-size: 16px; font-weight: 500; }
+.timeline h4 { display: flex; align-items: center; gap: 12px; margin: 0; color: #55626f; font-size: 12px; font-weight: 500; }
+.timeline h4 strong { color: #1c2733; }
+.timeline h4 span { padding-left: 6px; }
+.timeline h4::after { flex: 1; height: 1px; background: #d5dde8; content: ''; }
+.timeline__group { position: relative; padding: 16px 0 14px 44px; }
+.timeline__group::before { position: absolute; top: 0; bottom: 0; left: 16px; width: 2px; background: #dde4ee; content: ''; }
+.timeline__icon { position: absolute; top: 12px; left: 1px; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; background: #eaf0fd; color: #1f3f96; }
+.timeline__icon--승인 { background: #e6f4ea; color: #1a7a3c; }
+.timeline__icon--반려 { background: #fdeceb; color: #c0282d; }
+.timeline__icon--작성 { background: #eceff4; color: #55626f; }
+.timeline__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 2px 4px 2px 0; border: 0; background: transparent; color: #1c2733; font-size: 14px; text-align: left; cursor: pointer; }
+.timeline__head svg { flex-shrink: 0; color: #66759a; }
+.timeline__head:hover, .timeline__head:hover svg { color: #1f3f96; }
+.timeline ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.timeline li { display: grid; grid-template-columns: minmax(0, 1fr) 90px 64px; align-items: baseline; gap: 12px; padding: 4px 4px 4px 0; }
+.timeline__link { justify-self: start; padding: 0; border: 0; background: transparent; color: #1f5fd0; font-size: 13px; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.timeline__link:hover { color: var(--active-bg); text-decoration-thickness: 2px; }
+.timeline__category { color: #55626f; white-space: nowrap; }
+.timeline__category::before { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: #3f86d6; content: ''; }
+.timeline__category--품의::before { background: #1f3f96; }
+.timeline__category--지출결의::before { background: #e0912f; }
+.timeline time { color: #55626f; text-align: right; white-space: nowrap; }
 
 /* 본문 */
 .workspace { min-height: calc(100vh - 96px); padding: 10px 14px 24px; border: 1px solid #b9c3cf; border-top: 0; background: #fff; }
@@ -310,6 +323,8 @@ textarea { resize: vertical; }
   .document-meta--four > div { grid-column-start: auto; }
   .profile { grid-template-columns: minmax(0, 1fr); }
   .avatar--large { max-width: 96px; font-size: 28px; }
+  .timeline__group { padding-left: 40px; }
+  .timeline li { grid-template-columns: minmax(0, 1fr) 68px 52px; gap: 6px; }
   .workspace { padding: 17px 14px 28px; }
   .page-heading { align-items: start; }
   .page-heading h1 { font-size: 21px; }

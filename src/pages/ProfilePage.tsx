@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CircleCheck, CircleX, FilePen, Send, UserRoundSearch } from 'lucide-react';
+import { CircleCheck, CircleX, FilePen, FoldVertical, Send, UnfoldVertical, UserRoundSearch } from 'lucide-react';
 import { LookupDialog } from '../components/LookupDialog';
 import { ownerLookup, years } from '../data/lookups';
 import type { DocumentRow } from '../data/types';
@@ -9,8 +9,14 @@ import { currentUser, useWorkspace } from '../workspace';
 
 type Activity = { key: string; date: string; kind: '작성' | '기안' | '승인' | '반려'; document: DocumentRow };
 
-const icons = { 작성: FilePen, 기안: Send, 승인: CircleCheck, 반려: CircleX };
-const PAGE_SIZE = 10;
+/** 최근 활동에서 한 달 안에 묶어 보여주는 순서 */
+const groups = [
+  { kind: '기안', label: '결재 올린 문서', icon: Send },
+  { kind: '승인', label: '승인한 문서', icon: CircleCheck },
+  { kind: '반려', label: '반려한 문서', icon: CircleX },
+  { kind: '작성', label: '임시저장한 문서', icon: FilePen },
+] as const;
+const MONTHS_PER_PAGE = 2;
 
 function activitiesOf(documents: DocumentRow[], name: string): Activity[] {
   return documents.flatMap((document): Activity[] => {
@@ -75,12 +81,54 @@ function Heatmap({ year, activities }: { year: string; activities: Activity[] })
   );
 }
 
+function Timeline({ activities }: { activities: Activity[] }) {
+  const { openDocument } = useWorkspace();
+  const [monthCount, setMonthCount] = useState(MONTHS_PER_PAGE);
+  const [folded, setFolded] = useState<string[]>([]);
+  const months = [...new Set(activities.map(({ date }) => date.slice(0, 7)))];
+
+  return (
+    <>
+      {months.slice(0, monthCount).map((month) => (
+        <section className="timeline" key={month}>
+          <h4><span><strong>{Number(month.slice(5))}월</strong> {month.slice(0, 4)}</span></h4>
+          {groups.map(({ kind, label, icon: Icon }) => {
+            const items = activities.filter((activity) => activity.kind === kind && activity.date.startsWith(month));
+            if (items.length === 0) return null;
+            const key = `${month}-${kind}`;
+            const open = !folded.includes(key);
+            return (
+              <div className="timeline__group" key={kind}>
+                <span className={`timeline__icon timeline__icon--${kind}`}><Icon size={15} /></span>
+                <button type="button" className="timeline__head" aria-expanded={open} title={open ? '접기' : '펼치기'} onClick={() => setFolded((keys) => open ? [...keys, key] : keys.filter((item) => item !== key))}>
+                  <span>{label} {items.length}건</span>{open ? <FoldVertical size={15} /> : <UnfoldVertical size={15} />}
+                </button>
+                {open && (
+                  <ul>
+                    {items.map(({ key: itemKey, date, document }) => (
+                      <li key={itemKey}>
+                        <button type="button" className="timeline__link" title="문서 열기" onClick={() => openDocument(document)}>{document.title}</button>
+                        <span className={`timeline__category timeline__category--${document.category}`}>{document.category}</span>
+                        <time dateTime={date}>{Number(date.slice(5, 7))}월 {Number(date.slice(8))}일</time>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+      {months.length > monthCount && <button type="button" className="button profile__more" onClick={() => setMonthCount(monthCount + MONTHS_PER_PAGE)}>활동 더 보기</button>}
+    </>
+  );
+}
+
 export function ProfilePage() {
   const { data } = useStore();
-  const { openPage, openDocument } = useWorkspace();
+  const { openPage } = useWorkspace();
   const [code, setCode] = useState(currentUser.code);
   const [year, setYear] = useState('2025');
-  const [limit, setLimit] = useState(PAGE_SIZE);
   const [picking, setPicking] = useState(false);
   const person = ownerLookup.rows.find((row) => row.code === code) ?? ownerLookup.rows[0];
 
@@ -96,12 +144,6 @@ export function ProfilePage() {
     { label: '승인', count: countOf('승인'), page: '결재 완료함', hint: '올려서 승인된 문서' },
     { label: '반려', count: countOf('반려'), page: '반려함', hint: '다시 손봐야 하는 문서' },
   ];
-
-  const months = new Map<string, Activity[]>();
-  for (const activity of activities.slice(0, limit)) {
-    const month = activity.date.slice(0, 7);
-    months.set(month, [...(months.get(month) ?? []), activity]);
-  }
 
   return (
     <div className="profile">
@@ -130,38 +172,20 @@ export function ProfilePage() {
           <header>
             <h3>{year}년 활동 {activities.length}건</h3>
             <div className="segmented" role="group" aria-label="연도">
-              {years.map((value) => <button type="button" key={value} aria-pressed={value === year} onClick={() => { setYear(value); setLimit(PAGE_SIZE); }}>{value}</button>)}
+              {years.map((value) => <button type="button" key={value} aria-pressed={value === year} onClick={() => setYear(value)}>{value}</button>)}
             </div>
           </header>
           <Heatmap year={year} activities={activities} />
         </section>
 
-        <section className="profile__box">
-          <header><h3>최근 활동</h3></header>
-          {[...months].map(([month, items]) => (
-            <div className="timeline" key={month}>
-              <h4>{Number(month.slice(5))}월</h4>
-              <ul>
-                {items.map(({ key, kind, date, document }) => {
-                  const Icon = icons[kind];
-                  return (
-                    <li key={key}>
-                      <button type="button" title="문서 열기" onClick={() => openDocument(document)}>
-                        <Icon size={15} className={`timeline__icon timeline__icon--${kind}`} />
-                        <span><strong>{document.title}</strong> {kind === '작성' ? '임시저장' : kind === '기안' ? '결재 올림' : `${kind} 처리`} <em>{document.category}</em></span>
-                        <time>{date.slice(5)}</time>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-          {activities.length === 0 && <p className="profile__empty">{year}년 활동이 없습니다.</p>}
-          {activities.length > limit && <button type="button" className="button profile__more" onClick={() => setLimit(limit + PAGE_SIZE)}>활동 더 보기</button>}
+        <section className="profile__activity">
+          <h3>최근 활동</h3>
+          {activities.length === 0
+            ? <p className="profile__empty">{year}년 활동이 없습니다.</p>
+            : <Timeline key={`${code}-${year}`} activities={activities} />}
         </section>
       </div>
-      {picking && <LookupDialog source={{ ...ownerLookup, title: '사용자 찾기' }} onSelect={(row) => { setCode(row.code); setLimit(PAGE_SIZE); }} onClose={() => setPicking(false)} />}
+      {picking && <LookupDialog source={{ ...ownerLookup, title: '사용자 찾기' }} onSelect={(row) => setCode(row.code)} onClose={() => setPicking(false)} />}
     </div>
   );
 }
